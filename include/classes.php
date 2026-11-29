@@ -43,7 +43,7 @@ class mf_internal_pages
 
 		$out = array();
 
-		$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_name, post_title FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_parent = '0' ORDER BY menu_order ASC", $this->post_type, 'publish'));
+		$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_name, post_title FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_password = '' AND post_parent = '0' ORDER BY menu_order ASC", $this->post_type, 'publish'));
 
 		if($wpdb->num_rows > 0)
 		{
@@ -53,7 +53,7 @@ class mf_internal_pages
 			{
 				$post_id_parent = $post_id = $r->ID;
 				$post_name = $r->post_name;
-				$post_title = $r->post_title;
+				$post_title = esc_attr($r->post_title);
 
 				$arr_post_roles = get_post_meta($post_id, $this->meta_prefix.'roles');
 
@@ -65,7 +65,7 @@ class mf_internal_pages
 						'children' => array(),
 					);
 
-					$result2 = $wpdb->get_results($wpdb->prepare("SELECT ID, post_name, post_title FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_parent = '%d' ORDER BY menu_order ASC", $this->post_type, 'publish', $post_id));
+					$result2 = $wpdb->get_results($wpdb->prepare("SELECT ID, post_name, post_title FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_password = '' AND post_parent = '%d' ORDER BY menu_order ASC", $this->post_type, 'publish', $post_id));
 
 					if($wpdb->num_rows > 0)
 					{
@@ -73,7 +73,7 @@ class mf_internal_pages
 						{
 							$post_id = $r->ID;
 							$post_name = $r->post_name;
-							$post_title = $r->post_title;
+							$post_title = esc_attr($r->post_title);
 
 							$arr_post_roles = get_post_meta($post_id, $this->meta_prefix.'roles');
 
@@ -160,7 +160,7 @@ class mf_internal_pages
 		foreach($result as $r)
 		{
 			$post_id = $r->ID;
-			$post_title = $r->post_title;
+			$post_title = esc_attr($r->post_title);
 			$post_content = $r->post_content;
 
 			$post_external_link = get_post_meta($post_id, $this->meta_prefix.'external_link', true);
