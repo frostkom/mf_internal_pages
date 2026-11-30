@@ -2,8 +2,8 @@
 
 class mf_internal_pages
 {
-	var $post_type = 'int_page';
-	var $meta_prefix = 'myip_';
+	public $post_type = 'int_page';
+	public $meta_prefix = 'myip_';
 
 	function __construct(){}
 
